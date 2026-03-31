@@ -14,15 +14,25 @@ import {
   HiOutlineShoppingCart,
   HiOutlineBell,
   HiOutlineArrowRightOnRectangle,
+  HiOutlineXMark,
 } from 'react-icons/hi2';
 
-export default function Sidebar() {
+export default function Sidebar({ isOpen, closeSidebar }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
     logout();
     navigate('/login');
+    if (window.innerWidth <= 768 && closeSidebar) {
+      closeSidebar();
+    }
+  };
+
+  const handleLinkClick = () => {
+    if (window.innerWidth <= 768 && closeSidebar) {
+      closeSidebar();
+    }
   };
 
   const links = [
@@ -43,7 +53,12 @@ export default function Sidebar() {
     .slice(0, 2) || '??';
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
+      {/* Mobile Close Button */}
+      <button className="sidebar-close-btn" onClick={closeSidebar}>
+        <HiOutlineXMark />
+      </button>
+
       {/* Brand */}
       <div className="sidebar-brand">
         <div className="sidebar-brand-icon">📊</div>
@@ -60,6 +75,7 @@ export default function Sidebar() {
           <NavLink
             key={link.to}
             to={link.to}
+            onClick={handleLinkClick}
             className={({ isActive }) =>
               `sidebar-link ${isActive ? 'active' : ''}`
             }
